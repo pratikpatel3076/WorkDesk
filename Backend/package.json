@@ -1,0 +1,30 @@
+{
+  "name": "WorkDesk-backend",
+  "version": "1.0.0",
+  "description": "Backend API for WorkDesk smart service workflow management.",
+  "main": "MyServer.js",
+  "scripts": {
+    "start": "node MyServer.js",
+    "dev": "nodemon MyServer.js"
+  },
+  "keywords": [
+    "WorkDesk",
+    "express",
+    "mongoose",
+    "mongodb",
+    "workflow"
+  ],
+  "author": "WorkDesk Team",
+  "license": "MIT",
+  "dependencies": {
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.5"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

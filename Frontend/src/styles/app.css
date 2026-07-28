@@ -1,0 +1,221 @@
+:root {
+  --WorkDesk-primary: #0f766e;
+  --WorkDesk-primary-dark: #115e59;
+  --WorkDesk-accent: #facc15;
+  --WorkDesk-page: #f4f7fb;
+  --WorkDesk-ink: #1f2937;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  color: var(--WorkDesk-ink);
+  background: var(--WorkDesk-page);
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.bg-primary,
+.btn-primary {
+  background-color: var(--WorkDesk-primary) !important;
+  border-color: var(--WorkDesk-primary) !important;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--WorkDesk-primary-dark) !important;
+  border-color: var(--WorkDesk-primary-dark) !important;
+}
+
+.btn-outline-primary {
+  color: var(--WorkDesk-primary);
+  border-color: var(--WorkDesk-primary);
+}
+
+.btn-outline-primary:hover,
+.btn-outline-primary:focus {
+  background-color: var(--WorkDesk-primary);
+  border-color: var(--WorkDesk-primary);
+}
+
+.text-teal {
+  color: var(--WorkDesk-primary);
+}
+
+.navbar .nav-link.active {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.home-dashboard {
+  padding: clamp(2rem, 6vw, 5rem) 0;
+}
+
+.workflow-panel {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1.25rem;
+  box-shadow: 0 12px 35px rgba(15, 23, 42, 0.08);
+}
+
+.workflow-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.workflow-step span {
+  width: 42px;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: var(--WorkDesk-primary);
+  font-weight: 700;
+}
+
+.workflow-step.in-progress span {
+  background: #0d6efd;
+}
+
+.workflow-step.resolved span {
+  background: #198754;
+}
+
+.workflow-step p {
+  margin: 0;
+  color: #6b7280;
+}
+
+.workflow-line {
+  width: 2px;
+  height: 32px;
+  margin: 0.35rem 0 0.35rem 20px;
+  background: #d1d5db;
+}
+
+.content-card {
+  max-width: 860px;
+}
+
+.card {
+  border-radius: 8px;
+}
+
+.form-control,
+.form-select,
+.btn {
+  border-radius: 6px;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.detail-grid > div,
+.request-summary {
+  background: #f8fafc;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.tracking-panel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.tracking-step {
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: #f8fafc;
+  border-right: 1px solid #e5e7eb;
+  color: #6b7280;
+}
+
+.tracking-step:last-child {
+  border-right: 0;
+}
+
+.tracking-step span {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: #d1d5db;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.tracking-step.complete {
+  background: #ecfdf5;
+  color: var(--WorkDesk-ink);
+}
+
+.tracking-step.complete span {
+  background: var(--WorkDesk-primary);
+}
+
+.tracking-step.current {
+  box-shadow: inset 0 -4px 0 var(--WorkDesk-accent);
+}
+
+.detail-label {
+  display: block;
+  color: #6b7280;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.empty-state {
+  background: #ffffff;
+}
+
+.toast-container {
+  z-index: 1080;
+}
+
+@media (max-width: 767.98px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-panel {
+    grid-template-columns: 1fr;
+  }
+
+  .tracking-step {
+    justify-content: flex-start;
+    border-right: 0;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 1rem;
+  }
+
+  .tracking-step:last-child {
+    border-bottom: 0;
+  }
+
+  .table .btn {
+    width: 100%;
+  }
+}

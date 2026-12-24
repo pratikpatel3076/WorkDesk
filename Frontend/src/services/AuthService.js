@@ -51,7 +51,6 @@ const handleApiError = (error) => {
 const register = async (userData) => {
   try {
     const response = await authClient.post("/register", userData);
-    storeSession(response.data);
     return response.data;
   } catch (error) {
     return handleApiError(error);
@@ -65,6 +64,25 @@ const login = async (credentials) => {
     return response.data;
   } catch (error) {
     return handleApiError(error);
+  }
+};
+
+const asAdmin = () => ({ headers: { Authorization: `Bearer ${getToken()}` } });
+
+const getPendingUsers = async () => {
+  try {
+    const response = await authClient.get("/pending", asAdmin());
+    return response.data.data;
+  } catch (error) {
+    return handleApiError(error);
+  }
+};
+
+const approveUser = async (id) => {
+  try {
+    await authClient.put(`/${id}/approve`, {}, asAdmin());
+  } catch (error) {
+    handleApiError(error);
   }
 };
 
@@ -94,6 +112,8 @@ const getCurrentUser = () => {
 const AuthService = {
   register,
   login,
+  getPendingUsers,
+  approveUser,
   logout,
   getCurrentUser,
   getToken,

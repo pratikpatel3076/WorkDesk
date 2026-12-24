@@ -76,9 +76,10 @@ const getRequestById = asyncHandler(async (req, res) => {
     throw createHttpError(404, "Service request not found.");
   }
 
+  const select = req.user ? "name email role" : "name";
   await serviceRequest.populate([
-    { path: "raisedBy", select: "name email role" },
-    { path: "assignedTo", select: "name email role" },
+    { path: "raisedBy", select },
+    { path: "assignedTo", select },
   ]);
 
   res.status(200).json({

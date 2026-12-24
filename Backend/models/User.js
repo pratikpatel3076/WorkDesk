@@ -26,6 +26,10 @@ const userSchema = new mongoose.Schema({
     },
     default: "employee",
   },
+  // false = waiting for an admin. Accounts made before this field existed have no value and keep working.
+  approved: {
+    type: Boolean,
+  },
   createdAt: {
     type: Date,
     default: Date.now,

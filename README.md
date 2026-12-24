@@ -54,12 +54,12 @@ cd Backend
 node seedAdmin.js
 ```
 
-Optional environment overrides:
+Set your own password first (the others are optional):
 
 ```env
 ADMIN_NAME=WorkDesk Admin
 ADMIN_EMAIL=admin@workdesk.local
-ADMIN_PASSWORD=Admin@12345
+ADMIN_PASSWORD=choose your own
 ```
 
 ## Frontend Setup
@@ -91,7 +91,7 @@ Staff flow:
 Admin flow:
 
 1. Login as an admin.
-2. Open `/admin` for the admin queue.
+2. Open `/admin` for the admin queue and approve new staff accounts there.
 3. Assign users, update status, force status when needed, or delete requests.
 
 ## API Summary
@@ -101,6 +101,8 @@ Auth routes:
 - `POST /api/v1/auth/register`
 - `POST /api/v1/auth/login`
 - `GET /api/v1/auth/me`
+- `GET /api/v1/auth/pending` - admin only, accounts waiting for approval
+- `PUT /api/v1/auth/:id/approve` - admin only
 
 Request routes:
 

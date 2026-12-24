@@ -5,7 +5,8 @@
   "main": "MyServer.js",
   "scripts": {
     "start": "node MyServer.js",
-    "dev": "nodemon MyServer.js"
+    "dev": "nodemon MyServer.js",
+    "test": "node --test"
   },
   "keywords": [
     "WorkDesk",

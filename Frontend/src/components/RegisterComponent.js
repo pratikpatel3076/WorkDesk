@@ -1,15 +1,15 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import AuthService from "../services/AuthService";
 
 const RegisterComponent = () => {
-  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     password: "",
   });
   const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
   const handleChange = (event) => {
@@ -26,12 +26,12 @@ const RegisterComponent = () => {
     setLoading(true);
 
     try {
-      await AuthService.register({
+      const response = await AuthService.register({
         name: formData.name.trim(),
         email: formData.email.trim(),
         password: formData.password,
       });
-      navigate("/requests");
+      setSuccess(response.message);
     } catch (apiError) {
       setError(apiError.message);
     } finally {
@@ -49,6 +49,7 @@ const RegisterComponent = () => {
           </div>
 
           {error && <div className="alert alert-danger">{error}</div>}
+          {success && <div className="alert alert-success">{success}</div>}
 
           <form onSubmit={handleSubmit}>
             <div className="mb-3">

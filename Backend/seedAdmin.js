@@ -8,10 +8,15 @@ dotenv.config({ path: path.join(__dirname, ".env") });
 const adminCredentials = {
   name: process.env.ADMIN_NAME || "WorkDesk Admin",
   email: process.env.ADMIN_EMAIL || "admin@workdesk.local",
-  password: process.env.ADMIN_PASSWORD || "Admin@12345",
+  password: process.env.ADMIN_PASSWORD,
 };
 
 const seedAdmin = async () => {
+  // The old default is published in this repo, so anyone could log in with it.
+  if (!adminCredentials.password || adminCredentials.password === "Admin@12345") {
+    throw new Error("Set ADMIN_PASSWORD in Backend/.env to a password of your own.");
+  }
+
   await connectDB();
 
   const existingAdmin = await User.findOne({ role: "admin" });

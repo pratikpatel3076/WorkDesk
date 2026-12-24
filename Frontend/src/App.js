@@ -8,6 +8,7 @@ import UpdateRequestComponent from "./components/UpdateRequestComponent";
 import LoginComponent from "./components/LoginComponent";
 import RegisterComponent from "./components/RegisterComponent";
 import ProtectedRoute from "./components/ProtectedRoute";
+import PendingAccountsComponent from "./components/PendingAccountsComponent";
 
 const HomePage = () => (
   <section className="home-dashboard">
@@ -100,6 +101,7 @@ function App() {
               path="/admin"
               element={
                 <ProtectedRoute allowedRoles={["admin"]}>
+                  <PendingAccountsComponent />
                   <RequestListComponent title="All Requests" eyebrow="Admin Queue" />
                 </ProtectedRoute>
               }

@@ -1,5 +1,5 @@
 const errorHandler = (error, req, res, next) => {
-  let statusCode = error.statusCode || res.statusCode || 500;
+  let statusCode = error.statusCode || (res.statusCode >= 400 ? res.statusCode : 500);
   let message = error.message || "Internal server error.";
 
   if (error.name === "ValidationError") {

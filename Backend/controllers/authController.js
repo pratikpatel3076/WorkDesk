@@ -21,18 +21,17 @@ const toAuthUser = (user) => ({
 const register = asyncHandler(async (req, res) => {
   const { name, email, password } = req.body;
 
-  const user = await User.create({
+  await User.create({
     name,
     email,
     password,
     role: "employee",
+    approved: false,
   });
 
   res.status(201).json({
     success: true,
-    message: "User registered successfully.",
-    token: generateToken(user),
-    user: toAuthUser(user),
+    message: "Account created. An admin must approve it before you can log in.",
   });
 });
 
@@ -43,6 +42,10 @@ const login = asyncHandler(async (req, res) => {
 
   if (!user || !(await user.comparePassword(password || ""))) {
     throw createHttpError(401, "Invalid email or password.");
+  }
+
+  if (user.approved === false) {
+    throw createHttpError(403, "Your account is waiting for an admin to approve it.");
   }
 
   res.status(200).json({
@@ -66,7 +69,31 @@ const getMe = asyncHandler(async (req, res) => {
   });
 });
 
+const getPendingUsers = asyncHandler(async (req, res) => {
+  const users = await User.find({ approved: false }).sort({ createdAt: 1 });
+
+  res.status(200).json({
+    success: true,
+    data: users.map(toAuthUser),
+  });
+});
+
+const approveUser = asyncHandler(async (req, res) => {
+  const user = await User.findByIdAndUpdate(req.params.id, { approved: true });
+
+  if (!user) {
+    throw createHttpError(404, "User not found.");
+  }
+
+  res.status(200).json({
+    success: true,
+    message: "Account approved.",
+  });
+});
+
 module.exports = {
+  getPendingUsers,
+  approveUser,
   register,
   login,
   getMe,

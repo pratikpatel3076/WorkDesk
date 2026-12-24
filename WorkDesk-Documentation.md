@@ -374,7 +374,7 @@ Request body:
 }
 ```
 
-Returns a JWT and user object. The backend always stores new registrations with `role: "employee"` even if the request body includes another role.
+Returns a message and no token: an admin must approve the account on `/admin` before it can log in. The backend always stores new registrations with `role: "employee"` even if the request body includes another role.
 
 ### Login
 
@@ -601,7 +601,7 @@ Import:
 
 Functions:
 
-- `register(userData)`: Calls `POST /api/v1/auth/register`, stores the returned JWT and user in `localStorage`.
+- `register(userData)`: Calls `POST /api/v1/auth/register`. The account must be approved before it can log in.
 - `login(credentials)`: Calls `POST /api/v1/auth/login`, stores the returned JWT and user in `localStorage`.
 - `logout()`: Clears the stored JWT and user.
 - `getCurrentUser()`: Reads the stored user from `localStorage`.
